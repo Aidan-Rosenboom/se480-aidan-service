@@ -26,8 +26,12 @@ Run the sample client against the local service or the deployed service:
     python client/example.py http://127.0.0.1:8000
     python client/example.py https://se480-aidan-service.onrender.com
 
-The client lists users, creates an example user, and repeats the creation to
-demonstrate the API's conflict response. A sleeping deployed service may take
+The client walks the main journey: it registers an example user, reads Last
+Epoch's latest major-update patch notes from Steam, posts a summary of them,
+lists the game's summaries, and posts the same summary again to show the 409
+a person would read. Each step prints the response's `X-Request-ID`, which
+finds that request's line in the log. Running it again is safe: the user and
+summary from an earlier run are reused. A sleeping deployed service may take
 a moment to wake up.
 
 ## Operate it
