@@ -24,7 +24,7 @@ The last step posts the same summary again. The service says no, with a 409 Conf
 
 **On screen: the output of `python scripts/reproduce_steam_failure.py`, then `docs/postmortem.md`.**
 
-My proposal named the Steam call as the riskiest operation, and Lab 5 found how it fails. This script points the service at a fake Steam. When Steam is down, the service handles it: a 503, a warning in the log, and a counter moves. But when Steam answers with the wrong game, a player who asked for Last Epoch gets Dota 2's patch notes, with a 200. The log says INFO, and the metrics count it as a success. Nothing notices. The postmortem covers why, and the fix, checking the game id in every answer, is planned for the final.
+My proposal named the Steam call as the riskiest operation, and Lab 5 found how it fails. This script points the service at a fake Steam. First, a healthy answer, for comparison. Then Steam answers with the wrong game: a player who asked for Last Epoch gets Dota 2's patch notes, with a 200. The log says INFO, and the metrics count it as a success. Nothing notices. Compare the last case, Steam down: that one is loud, a 503, a warning in the log, and the unavailable counter moves. The postmortem covers why, and the fix, checking the game id in every answer, is planned for the final.
 
 ## 5. What the service says about itself (2:20 to 3:00)
 
