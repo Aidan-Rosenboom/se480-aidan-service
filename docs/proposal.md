@@ -1,6 +1,6 @@
 # The pitch
 
-This is for users who want to read about the newest updates to their favorite games. It does this by extracting text and images from game patch note articles and displays them in a Discord channel. One issue that could go wrong for users is if they are unauthorized to extract the patch note information due to authentication issues with the website.
+This is for users who want to read about the newest updates to their favorite games. It does this by extracting information about a games update via steam's store events feed patch note articles. One issue that could go wrong for users is if they are unauthorized to extract the patch note information due to authentication issues with the website or if users are unable to access patch note data due to the steam store events feed being down.
 
 # Scope
 
