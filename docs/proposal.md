@@ -1,6 +1,6 @@
 # The pitch
 
-This is for users who want to read about the newest updates to their favorite games. It does this by extracting text and images from game patch note articles and displays them in a Discord channel. One issue that could go wrong for users is if they are unauthorized to extract the patch note information due to authentication issues with the website.
+This is for users who want to read about the newest updates to their favorite games. It does this by extracting information about a games update via steam's store events feed patch note articles. One issue that could go wrong for users is if they are unauthorized to extract the patch note information due to authentication issues with the website or if users are unable to access patch note data due to the steam store events feed being down.
 
 # Scope
 
@@ -81,6 +81,21 @@ returning an unstructured upstream exception.
   implementation and deferred to v2, reducing security and scope risk.
 - Contract tests, drift checks, unit tests, a sample client, Makefile
   commands, and CI/deployed smoke checks were added.
+- Lab 5 added observability, which the plan had placed in the final: a
+  request id and one JSON log line per request, a `/health` that reports its
+  start time, commit and store counts, Prometheus metrics at `/metrics`
+  (including Steam calls by outcome), and an SLO measured on the deployed
+  service ([slo.md](slo.md)).
+- The failure that matters is now specific. Reproducing it showed that the
+  Steam client checks the shape of Steam's answer but not that it is for the
+  game asked about, so a wrong-game answer reaches the player as a 200 and is
+  counted as success. It is reproduced on demand, written up in
+  [postmortem.md](postmortem.md), and its fix is planned for the final.
+- Looking for it also found a second limit: two registrations for one Steam
+  ID, in flight together, both succeed. It is held as an expected-failure test
+  and listed in the README's Known limits.
+- The sample client now walks the whole main journey (register, read Steam's
+  patch notes, post a summary, list summaries, and one 409), not only users.
 
 # Plan and risks
 
