@@ -4,6 +4,8 @@ Deployed at: https://se480-aidan-service.onrender.com
 
 ## Check it
 
+Please refrence the MakeFile for all of the make commands you could run
+
 make check
 
 Runs the three lab four checks, this includes ruff checks, the coverage maps, and a requirements.txt audit.
@@ -346,3 +348,30 @@ tasks one at a time and reviewing each change before moving on.
 - **Done by me:** the Render settings (health check path, notifications), the
   platform break and its repair, and the evidence recorded from the Render
   dashboard and my inbox.
+
+# Lab 7 AI tools used
+
+I used Claude Code (Claude Opus 5.5) as a reviewer and co-writer for Lab 7,
+asking about one section of the hazard analysis at a time and deciding what
+to keep.
+
+- **Hazards (`docs/hazards.md`):** Claude pointed out that my first H4 was an
+  event and a user error rather than a system state; I reworded it to "A
+  deleted summary cannot be recovered." Claude drafted DELETE rows 5 to 8 and
+  the Safe for whom rows 9 and 10 after checking them against the code (the
+  public summary ids, the one-summary-per-update rule, the ASCII-only
+  `update_version`, and the required `last_name`). It also suggested sharper
+  wording for model-call row 11, which I wrote in my own words.
+- **Test:** Claude wrote `tests/test_delete_ownership.py`, a strict
+  expected-failure test for R1 (H1) showing that a different user can delete
+  another user's summary, and the New evidence this week section describing
+  it.
+- **Second review:** Claude reviewed the finished table against the lab's
+  three questions (safe for whom, the four questions, evidence). Because it
+  also helped draft rows 5 to 10, it was not an independent reviewer.
+- **Final report (`docs/final-report.md`):** Claude drafted the How it is
+  built and run paragraph from `openapi.yaml`, `docs/slo.md` and
+  `docs/postmortem.md`, and fixed the relative links to those files.
+- **Done by me:** the losses, hazards H1 to H3, POST rows 1 to 4, row 11, the
+  safety requirements, and the rest of the final report, including the safety
+  case fragment and what comes next.
